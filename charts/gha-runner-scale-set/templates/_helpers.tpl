@@ -261,12 +261,15 @@ volumeMounts:
 {{- end }}
 
 {{- define "gha-runner-scale-set.dind-container" -}}
-image: harbor.gcp.pype.tech/devops/docker:dind
+{{- $dind := .Values.containerMode.dind | default dict -}}
+image: {{ $dind.image | default "docker:dind" }}
 args:
   - dockerd
   - --host=unix:///var/run/docker.sock
   - --group=$(DOCKER_GROUP_GID)
-  - --mtu=1460
+  {{- with $dind.mtu }}
+  - --mtu={{ . }}
+  {{- end }}
 env:
   - name: DOCKER_GROUP_GID
     value: "123"
@@ -282,6 +285,10 @@ startupProbe:
   initialDelaySeconds: 0
   failureThreshold: 24
   periodSeconds: 5
+{{- end }}
+{{- with $dind.resources }}
+resources:
+  {{- toYaml . | nindent 2 }}
 {{- end }}
 volumeMounts:
   - name: work

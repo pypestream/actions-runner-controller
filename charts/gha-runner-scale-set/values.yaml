@@ -127,6 +127,11 @@ githubConfigSecret:
 #       requests:
 #         storage: 1Gi
 #   kubernetesModeAdditionalRoleRules: []
+#   ## optional settings for the dind sidecar when containerMode.type=dind
+#   dind:
+#     image: docker:dind  ## default
+#     mtu: 1460  ## omitted by default, so Docker keeps its own MTU
+#     resources: {}  ## requests and limits for the dind container; none by default
 #
 
 ## listenerTemplate is the PodSpec for each listener Pod
