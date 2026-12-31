@@ -131,6 +131,7 @@ githubConfigSecret:
 #   dind:
 #     image: docker:dind  ## default
 #     mtu: 1460  ## omitted by default, so Docker keeps its own MTU
+#     registryMirror: http://mirror.example:5000  ## Docker Hub mirror, omitted by default
 #     resources: {}  ## requests and limits for the dind container; none by default
 #
 

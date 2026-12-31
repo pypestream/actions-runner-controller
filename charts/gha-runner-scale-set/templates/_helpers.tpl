@@ -270,6 +270,9 @@ args:
   {{- with $dind.mtu }}
   - --mtu={{ . }}
   {{- end }}
+  {{- with $dind.registryMirror }}
+  - --registry-mirror={{ . }}
+  {{- end }}
 env:
   - name: DOCKER_GROUP_GID
     value: "123"
